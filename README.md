@@ -25,6 +25,19 @@ Each file:
            "midday": "…", "midafternoon": "…", "vespers": "…", "compline": "…"}}
 ```
 
+## At a glance
+
+```mermaid
+flowchart TD
+  DO["Divinum Officium<br/>pinned commit, MIT"] --> CI["GitHub Actions · publish.yml<br/>every push + monthly"]
+  CI --> RS["tools/render.sh<br/>Perl engine, 8 hours a day"]
+  RS --> PK["tools/pack.py<br/>HTML → reader markup"]
+  PK --> JS[("v1/en · la /YYYY-MM-DD.json<br/>a week back, a year ahead")]
+  WEB["web/<br/>landing, privacy, terms · EN/ES"] --> GP["GitHub Pages"]
+  JS --> GP
+  GP --> APP["Campanile Mac app<br/>downloads the day's texts"]
+```
+
 ## Texts
 
 All texts are in the public domain: the Breviarium Romanum and the Vulgate; in
